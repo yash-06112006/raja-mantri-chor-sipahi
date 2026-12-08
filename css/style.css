@@ -1,0 +1,699 @@
+:root {
+  --marigold: #F2A900;
+  --red: #8E1B2E;
+  --red-dark: #6F1424;
+  --teal: #0E6B6B;
+  --teal-dark: #0A5252;
+  --cream: #FFF3D4;
+  --ink: #2B1B17;
+  --radius: 6px;
+
+  --bs-body-font-family: 'Mukta', sans-serif;
+  --bs-body-font-size: 1.125rem;
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--cream);
+  --bs-border-radius: var(--radius);
+  --bs-link-color: var(--teal);
+}
+
+h1, h2, h3 {
+  font-family: 'Yatra One', 'Mukta', serif;
+  font-weight: 400;
+  color: var(--red);
+}
+
+h1 {
+  font-size: clamp(2rem, 7vw, 3.25rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+}
+
+.btn {
+  --bs-btn-border-radius: var(--radius);
+  --bs-btn-font-weight: 600;
+  --bs-btn-padding-y: 0.65rem;
+  --bs-btn-padding-x: 1.4rem;
+  min-height: 48px;
+  margin: 0.25rem;
+}
+
+.btn-primary {
+  --bs-btn-color: var(--cream);
+  --bs-btn-bg: var(--red);
+  --bs-btn-border-color: var(--red);
+  --bs-btn-hover-color: var(--cream);
+  --bs-btn-hover-bg: var(--red-dark);
+  --bs-btn-hover-border-color: var(--red-dark);
+  --bs-btn-active-color: var(--cream);
+  --bs-btn-active-bg: var(--red-dark);
+  --bs-btn-active-border-color: var(--red-dark);
+  --bs-btn-focus-shadow-rgb: 242, 169, 0;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--teal);
+  --bs-btn-border-color: var(--teal);
+  --bs-btn-hover-color: var(--cream);
+  --bs-btn-hover-bg: var(--teal);
+  --bs-btn-hover-border-color: var(--teal);
+  --bs-btn-active-color: var(--cream);
+  --bs-btn-active-bg: var(--teal-dark);
+  --bs-btn-active-border-color: var(--teal-dark);
+  --bs-btn-focus-shadow-rgb: 242, 169, 0;
+}
+
+.card-tile {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 800px;
+  cursor: pointer;
+}
+
+.card-tile:focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 4px;
+}
+
+.card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.card-tile.is-flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-tile.is-taken {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--marigold);
+  border-radius: var(--radius);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  font-family: 'Yatra One', 'Mukta', serif;
+}
+
+.card-back {
+  background-color: var(--red);
+  background-image: radial-gradient(circle, rgba(242, 169, 0, 0.45) 2px, transparent 3px);
+  background-size: 20px 20px;
+  box-shadow: inset 0 0 0 6px var(--red), inset 0 0 0 8px var(--marigold);
+  color: var(--cream);
+  font-size: 3rem;
+  text-shadow: 0 0 8px var(--red), 0 0 8px var(--red), 0 0 8px var(--red);
+}
+
+.card-front {
+  background-color: var(--cream);
+  box-shadow: inset 0 0 0 6px var(--cream), inset 0 0 0 8px var(--teal);
+  color: var(--ink);
+  font-size: 1.5rem;
+  text-align: center;
+  transform: rotateY(180deg);
+}
+
+body {
+  min-height: 100vh;
+  border-top: 12px double var(--red);
+}
+
+.screen {
+  display: none;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.screen.active {
+  display: block;
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  min-height: 48px;
+  border: 2px solid var(--ink);
+  background-color: #FFFAEB;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 0.25rem rgba(242, 169, 0, 0.45);
+}
+
+#setup-error {
+  min-height: 1.75rem;
+  color: var(--red);
+  font-weight: 600;
+}
+
+#winner-text {
+  font-family: 'Yatra One', 'Mukta', serif;
+  color: var(--teal);
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--ink);
+  --bs-table-border-color: rgba(43, 27, 23, 0.25);
+}
+
+.table > thead > tr > th {
+  border-bottom: 2px solid var(--red);
+  color: var(--red);
+  font-family: 'Yatra One', 'Mukta', serif;
+  font-weight: 400;
+}
+
+.card-front img {
+  display: block;
+  width: 78%;
+  height: auto;
+}
+
+.card-front .role-name {
+  margin-top: 0.5rem;
+}
+
+#screen-how ol {
+  padding-left: 1.5rem;
+}
+
+#screen-how li {
+  margin-bottom: 0.75rem;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+#result-title.pop {
+  animation: pop 0.5s ease-out;
+}
+
+@keyframes confetti-fall {
+  to {
+    transform: translateY(105vh) rotate(540deg);
+  }
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -16px;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 1000;
+  animation: confetti-fall 2.2s ease-in forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner {
+    transition: none;
+  }
+  #result-title.pop {
+    animation: none;
+  }
+  .confetti-piece {
+    display: none;
+  }
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.garland {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.throne {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 0 auto 1rem;
+}
+
+.palace-border {
+  height: 28px;
+  margin-top: 2rem;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  background-image: url("../assets/border.svg");
+  background-repeat: repeat-x;
+  background-size: 48px 24px;
+  background-position: center;
+}
+
+.cast-img {
+  display: block;
+  width: 100%;
+  max-width: 84px;
+  height: auto;
+  margin: 0 auto 0.25rem;
+  background-color: var(--cream);
+  border: 2px solid var(--marigold);
+  border-radius: var(--radius);
+}
+
+.cast-name {
+  display: block;
+  font-family: 'Yatra One', 'Mukta', serif;
+  font-size: 1rem;
+  color: var(--red);
+}
+
+.court-panel {
+  margin: 1.25rem 0;
+  padding: 1.5rem 1.25rem;
+  background-color: #FFFAEB;
+  border: 3px solid var(--marigold);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 5px #FFFAEB, inset 0 0 0 7px var(--red);
+}
+
+.player-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.player-field {
+  flex: 1;
+}
+
+.seal {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background-color: var(--marigold);
+  color: var(--ink);
+  font-family: 'Yatra One', 'Mukta', serif;
+  font-size: 1.5rem;
+}
+
+#raja-name {
+  display: inline-block;
+  min-width: 55%;
+  margin: 0 auto;
+  padding: 0.35rem 1.5rem;
+  background-color: var(--red);
+  color: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 3px var(--marigold);
+  font-family: 'Yatra One', 'Mukta', serif;
+  font-size: 1.5rem;
+}
+
+.speech {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  margin: 1.5rem auto 1rem;
+  padding: 0.6rem 1.4rem;
+  background-color: #FFFAEB;
+  border: 3px solid var(--marigold);
+  border-radius: var(--radius);
+}
+
+.speech::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  margin-left: -12px;
+  border-style: solid;
+  border-width: 0 12px 14px 12px;
+  border-color: transparent transparent var(--marigold) transparent;
+}
+
+.dialogue {
+  max-width: 560px;
+  margin: 1.5rem auto;
+  text-align: left;
+}
+
+.line {
+  margin-bottom: 1rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.line.show {
+  opacity: 1;
+  transform: none;
+}
+
+.line-mantri {
+  text-align: right;
+}
+
+.who {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.line-raja .who {
+  color: var(--red);
+}
+
+.line-mantri .who {
+  color: var(--teal);
+}
+
+.bubble {
+  display: inline-block;
+  max-width: 85%;
+  margin: 0;
+  padding: 0.55rem 1rem;
+  background-color: #FFFAEB;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  font-family: 'Kalam', 'Mukta', sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+.line-raja .bubble {
+  border-left: 6px solid var(--red);
+}
+
+.line-mantri .bubble {
+  border-right: 6px solid var(--teal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.mantri-portrait {
+  display: block;
+  width: 150px;
+  max-width: 45%;
+  height: auto;
+  margin: 0 auto 1rem;
+  background-color: var(--cream);
+  border: 3px solid var(--marigold);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 3px var(--teal);
+}
+
+.suspect {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid var(--marigold);
+  border-radius: var(--radius);
+  background-color: #FFFAEB;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.suspect:hover,
+.suspect:focus-visible {
+  border-color: var(--teal);
+  transform: translateY(-3px);
+}
+
+.suspect:focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 3px;
+}
+
+.suspect:active {
+  transform: none;
+}
+
+.suspect-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  background-color: var(--red);
+  background-image: radial-gradient(circle, rgba(242, 169, 0, 0.45) 2px, transparent 3px);
+  background-size: 20px 20px;
+  color: var(--cream);
+  font-family: 'Yatra One', 'Mukta', serif;
+  font-size: 4rem;
+  text-shadow: 0 0 8px var(--red), 0 0 8px var(--red), 0 0 8px var(--red);
+}
+
+.suspect-name {
+  display: block;
+  padding: 0.75rem 0.5rem;
+  color: var(--red);
+  font-family: 'Yatra One', 'Mukta', serif;
+  font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suspect {
+    transition: none;
+  }
+}
+
+.result-scene {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 0 auto 1rem;
+  border-radius: var(--radius);
+}
+
+#result-title.is-good {
+  color: var(--teal);
+}
+
+.result-card {
+  aspect-ratio: 3 / 4;
+  perspective: 800px;
+}
+
+.result-card.is-flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.result-card .card-front {
+  padding: 0.5rem 0.25rem;
+}
+
+.result-card .card-front img {
+  width: 58%;
+}
+
+.result-card .role-name {
+  margin-top: 0.15rem;
+  font-size: 1.1rem;
+}
+
+.result-player {
+  display: block;
+  max-width: 100%;
+  font-family: 'Mukta', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.points-badge {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.1rem 0.7rem;
+  background-color: var(--marigold);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-family: 'Yatra One', 'Mukta', serif;
+  font-size: 1.1rem;
+}
+
+.result-card.is-gain .card-front {
+  border-color: var(--teal);
+  box-shadow: inset 0 0 0 6px var(--cream), inset 0 0 0 8px var(--teal), 0 0 0 3px var(--teal);
+}
+
+.result-card.is-loss .card-front {
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 6px var(--cream), inset 0 0 0 8px var(--red);
+}
+
+.final-list {
+  margin: 1.25rem 0;
+  text-align: left;
+}
+
+.final-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background-color: #FFFAEB;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.final-row .seal {
+  width: 36px;
+  height: 36px;
+  font-size: 1.2rem;
+}
+
+.final-row img {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  background-color: var(--cream);
+  border: 2px solid var(--marigold);
+  border-radius: var(--radius);
+}
+
+.final-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.final-role {
+  display: block;
+  color: var(--red);
+  font-family: 'Yatra One', 'Mukta', serif;
+  font-size: 1.2rem;
+}
+
+.final-name {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.final-row .points-badge {
+  flex: none;
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+.final-row.is-first {
+  padding: 1rem;
+  border: 3px solid var(--marigold);
+  box-shadow: inset 0 0 0 4px #FFFAEB, inset 0 0 0 6px var(--red);
+}
+
+.final-row.is-first img {
+  width: 96px;
+  height: 96px;
+}
+
+.final-row.is-first .final-role {
+  font-size: 1.6rem;
+}
+
+#round-label {
+  display: inline-block;
+  margin: 0 auto 1rem;
+  padding: 0.3rem 1.6rem;
+  background-color: var(--red);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 3px var(--marigold);
+  color: var(--cream);
+  font-family: 'Yatra One', 'Mukta', serif;
+  font-size: 1.15rem;
+}
+
+.turn-seals {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.turn-seals .seal {
+  background-color: var(--cream);
+  border-style: dashed;
+  color: var(--ink);
+}
+
+.turn-seals .seal.is-done {
+  background-color: var(--marigold);
+  border-style: solid;
+}
+
+.turn-seals .seal.is-current {
+  background-color: var(--red);
+  border-style: solid;
+  box-shadow: 0 0 0 4px rgba(242, 169, 0, 0.6);
+  color: var(--cream);
+}
+
+.carpet {
+  margin: 1rem 0;
+  padding: 1.25rem 0.75rem;
+  background-color: var(--teal);
+  border: 3px solid var(--marigold);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 5px var(--teal), inset 0 0 0 7px var(--marigold);
+}
+
+.card-back::before {
+  content: "";
+  width: 44px;
+  height: 30px;
+  margin-bottom: 0.25rem;
+  background: url("../assets/crown.svg") center / contain no-repeat;
+}
