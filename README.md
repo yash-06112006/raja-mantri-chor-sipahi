@@ -2,7 +2,7 @@
 
 A pass-the-phone version of the traditional Indian four-player game, in English and Hindi. One phone, four players, no sign-up and no server.
 
-**Play it online:** link coming soon
+**Play it online:** [raja-mantri-chor-sipahi-one.vercel.app](https://raja-mantri-chor-sipahi-one.vercel.app/)
 
 <p align="center">
   <img src="docs/screenshots/welcome.png" width="23%" alt="Welcome screen with the throne scene and the four characters">
