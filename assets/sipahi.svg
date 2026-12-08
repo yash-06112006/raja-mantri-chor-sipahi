@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <clipPath id="sipahi-body">
+      <path d="M18 120 C18 92 38 82 60 82 C82 82 102 92 102 120 Z"/>
+    </clipPath>
+  </defs>
+  <line x1="109" y1="18" x2="109" y2="120" stroke="#2B1B17" stroke-width="3" stroke-linecap="round"/>
+  <path d="M109 2 L115 19 L103 19 Z" fill="#8A8F94" stroke="#2B1B17" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M109 24 L109 38 L95 31 Z" fill="#0E6B6B" stroke="#2B1B17" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M18 120 C18 92 38 82 60 82 C82 82 102 92 102 120 Z" fill="#F2A900"/>
+  <g clip-path="url(#sipahi-body)">
+    <path d="M20 84 L40 84 L100 120 L74 120 Z" fill="#8E1B2E"/>
+  </g>
+  <path d="M18 120 C18 92 38 82 60 82 C82 82 102 92 102 120 Z" fill="none" stroke="#2B1B17" stroke-width="2"/>
+  <circle cx="60" cy="58" r="24" fill="#D9955F" stroke="#2B1B17" stroke-width="2"/>
+  <path d="M55 27 L60 8 L65 27 Z" fill="#8A8F94" stroke="#2B1B17" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M35 46 C33 18 87 18 85 46 Z" fill="#8A8F94" stroke="#2B1B17" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="31" y="42" width="58" height="7" rx="2" fill="#6B7075" stroke="#2B1B17" stroke-width="2"/>
+  <path d="M60 10 C70 3 82 8 79 19 C73 12 66 14 62 21 Z" fill="#8E1B2E" stroke="#2B1B17" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M45 53 L56 55" stroke="#2B1B17" stroke-width="2" stroke-linecap="round"/>
+  <path d="M75 53 L64 55" stroke="#2B1B17" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="51" cy="60" r="2.5" fill="#2B1B17"/>
+  <circle cx="69" cy="60" r="2.5" fill="#2B1B17"/>
+  <path d="M42 69 Q50 62 60 68 Q70 62 78 69 Q70 76 60 71 Q50 76 42 69 Z" fill="#2B1B17"/>
+  <path d="M54 79 Q60 82 66 79" fill="none" stroke="#2B1B17" stroke-width="2" stroke-linecap="round"/>
+</svg>
